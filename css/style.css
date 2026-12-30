@@ -581,6 +581,23 @@ h2 .en { display: block; margin-top: .3em; font-size: clamp(17px, .4em, 26px); f
 .apps ol { display: grid; gap: 22px; margin: 10px 0 26px; }
 .apps h4 { font-size: 17px; font-weight: 700; line-height: 1.5; }
 .apps details p { max-width: 44em; margin-top: 4px; padding: 0; color: var(--ink-2); white-space: pre-line; overflow-wrap: anywhere; }
+.tabs { margin-top: clamp(28px, 3.4vw, 44px); }
+.edit { max-width: 880px; }
+.edit h3 { margin-top: 44px; }
+.edit .note { margin-top: 4px; font-size: 15px; }
+.edit .field input, .edit .field select, .edit .field textarea { min-height: 52px; font-size: 17px; }
+.edit .field label { font-size: 15px; font-weight: 500; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.edit > .pair { margin-top: 18px; }
+.qed { display: grid; gap: 16px; margin: 20px 0 16px; }
+.qe { display: grid; gap: 16px; padding: clamp(18px, 2.2vw, 26px); border-radius: 12px; background: var(--tint); }
+.qe-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.qe-top b { font-size: 20px; font-weight: 900; }
+.qe-top .btns { gap: 8px; }
+.qe .field textarea { min-height: 0; }
+.save { position: sticky; bottom: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin-top: 28px; padding: 14px 0; border-top: 2px solid var(--ink); background: var(--paper); }
+.save .link { padding: 10px 4px; font-weight: 500; text-decoration: underline; text-underline-offset: 5px; }
+.hold { visibility: hidden; }
 .tools { margin-top: 28px; }
 .tools .btns { align-items: center; }
 .tools .note { max-width: 44em; margin-top: 16px; }
@@ -685,6 +702,7 @@ h2 .en { display: block; margin-top: .3em; font-size: clamp(17px, .4em, 26px); f
   .path li { min-height: 0; }
   .path li:nth-child(1) { margin-right: 24%; } .path li:nth-child(2) { margin-right: 16%; } .path li:nth-child(3) { margin-right: 8%; }
   .qs li, .fit li, .lv3 > li, .info-t div { grid-template-columns: minmax(0, 1fr); }
+  .pair { grid-template-columns: minmax(0, 1fr); }
   .way { grid-template-columns: minmax(0, 1fr); } .call .way li { margin: 0; }
   .stairs a { padding: 12px 10px; font-size: 15px; word-break: keep-all; }
   .push { margin-inline: auto; }

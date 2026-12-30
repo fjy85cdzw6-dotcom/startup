@@ -1,21 +1,24 @@
 'use strict';
-/* 관리자 페이지: 회장 계정으로 로그인해 면접 신청을 열고 닫고, 들어온 신청서를 본다.
-   누가 볼 수 있는지는 이 파일이 아니라 Firestore 규칙이 정한다 (회장 = Study K 관리자) */
+/* 관리자 페이지: 회장 계정으로 로그인해 면접 신청을 열고 닫고, 들어온 신청서를 보고, 모집 안내와 질문을 고친다(js/edit.js).
+   누가 볼 수 있는지는 이 파일이 아니라 Firestore 규칙이 정한다 */
 {
   const { $, run, when, keep, copy } = window.SITE;
 
-  run('admin', () => {
+  run('admin', async () => {
     const note = $('#note'), sw = $('#sw'), box = $('#apps'), out = $('#out');
-    const fb = window.firebase, conf = window.STUDYK_FIREBASE;
-    if (!fb || !fb.auth || !conf) {
-      $('#login').disabled = true;
+    const fb = window.firebase;
+    /* 로그인 설정은 사이트가 올라가 있는 곳(Firebase Hosting)이 알려 준다 */
+    const conf = fb && fb.auth ? await fetch('/__/firebase/init.json').then((r) => (r.ok ? r.json() : null)).catch(() => null) : null;
+    if (!conf) {
       note.textContent = '로그인 도구를 불러오지 못했습니다. 인터넷 연결을 확인하고 페이지를 새로 고쳐 주세요.';
       return;
     }
-    const auth = fb.initializeApp(conf, 'startup').auth(); /* 이름을 따로 주어 Study K의 로그인과 섞이지 않게 한다 */
+    const auth = fb.initializeApp(conf, 'startup').auth();
     auth.languageCode = 'ko';
+    $('#login').disabled = false;
     const token = () => auth.currentUser.getIdToken();
     const clock = new Intl.DateTimeFormat('ko-KR', { month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+    const editor = window.EDITOR(async (data) => { await CLOUD.saveContent(await token(), data); Object.assign(window.CLUB, data); });
     let rows = [];
 
     /* 남이 적은 글이므로 언제나 글자로만 넣는다 */
@@ -51,8 +54,9 @@
       when('busy');
       note.textContent = '';
       try {
-        const [all, open] = await Promise.all([CLOUD.list(await token()), CLOUD.isOpen()]);
+        const [all, open, saved] = await Promise.all([CLOUD.list(await token()), CLOUD.isOpen(), CLOUD.content()]);
         rows = all;
+        editor.load({ ...window.CLUB, ...saved });
         paintSwitch(open);
         paint();
         keep('boss', '1');
@@ -96,7 +100,15 @@
         note.textContent = e.code === 'auth/popup-blocked' ? '로그인 창이 막혔습니다. 브라우저에서 팝업을 허용한 뒤 다시 눌러 주세요.' : '로그인하지 못했습니다. 잠시 뒤에 다시 눌러 주세요.';
       }
     });
-    $('#logout').addEventListener('click', () => { keep('boss', ''); auth.signOut(); });
+    $('#logout').addEventListener('click', () => {
+      if (editor.dirty() && !confirm('저장하지 않은 내용이 있습니다. 그래도 로그아웃할까요?')) return;
+      keep('boss', '');
+      auth.signOut();
+    });
+
+    /* 두 화면 가운데 하나만 보인다 */
+    const tabs = { apps: [$('#t-apps'), $('#p-apps')], edit: [$('#t-edit'), $('#edit')] };
+    Object.values(tabs).forEach(([b, p]) => b.addEventListener('click', () => Object.values(tabs).forEach(([c, q]) => { c.setAttribute('aria-pressed', c === b); q.hidden = q !== p; })));
 
     auth.onAuthStateChanged((user) => { if (user) load(); else { rows = []; box.replaceChildren(); when('out'); } });
   });

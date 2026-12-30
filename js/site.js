@@ -53,10 +53,21 @@ window.SITE = {
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && hd.classList.contains('open')) { set(false); b.focus(); } });
   });
 
-  /* 회장이 적은 내용(js/club.js) */
+  /* 회장이 적은 내용: 처음 값은 js/club.js에 있고, 관리자 페이지에서 고친 것이 있으면 그것을 얹는다.
+     SITE.club은 고친 내용까지 확인했으면 true, 6초 안에 확인하지 못했으면 false가 된다 */
+  window.CLUB = window.CLUB || {};
+  const fill = () => $$('[data-club]').forEach((el) => {
+    if (el.dataset.base === undefined) el.dataset.base = el.textContent;
+    el.textContent = window.CLUB[el.dataset.club] || el.dataset.base;
+  });
+  window.SITE.club = Promise.race([
+    window.CLOUD.content().then((saved) => { Object.assign(window.CLUB, saved); run('fill', fill); return true; }),
+    new Promise((done) => { setTimeout(() => done(false), 6000); }),
+  ]).catch(() => false);
+
   run('club', () => {
-    const club = window.CLUB || {};
-    $$('[data-club]').forEach((el) => { if (club[el.dataset.club]) el.textContent = club[el.dataset.club]; });
+    const club = window.CLUB;
+    fill();
     const list = (club.records || []).filter((x) => x && x.title);
     if (!list.length) return;
     $$('[data-rec]').forEach((el) => { el.hidden = false; });

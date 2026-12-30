@@ -1,6 +1,7 @@
 'use strict';
-/* 면접 신청서를 맡아 두는 곳: Firebase의 Firestore (Study K와 같은 프로젝트)
+/* 면접 신청서를 맡아 두는 곳: Firebase의 Firestore
    startup/settings    신청을 받는 중인지 { open }. 누구나 읽고, 회장만 바꾼다
+   startup/content     관리자 페이지에서 고친 모집 안내와 질문 { data: JSON }. 누구나 읽고, 회장만 바꾼다
    startupApply/번호   면접 신청서 { no, name, asks: 질문들, answers: 답들 }. 받는 동안 누구나 낼 수 있고, 회장만 읽고 지운다
    이 약속은 이 파일이 아니라 Firestore 규칙이 지킨다. */
 window.CLOUD = (() => {
@@ -28,6 +29,10 @@ window.CLOUD = (() => {
     isOpen: async () => {
       try { return (await call('startup/settings')).fields.open.booleanValue === true; } catch (e) { if (e.status === 404 || e.status === 403) return false; throw e; }
     },
+    /* 관리자 페이지에서 고친 모집 안내와 질문. 고친 적이 없으면 null */
+    content: async () => {
+      try { return JSON.parse((await call('startup/content')).fields.data.stringValue); } catch (e) { if (e.status === 404 || e.status === 403) return null; throw e; }
+    },
     /* 면접 신청서 내기. 들어온 시각을 돌려준다 */
     send: async (data) => {
       const fields = Object.fromEntries(Object.entries(data).map(([k, v]) => [k, wrap(v)]));
@@ -35,6 +40,7 @@ window.CLOUD = (() => {
     },
     /* 아래는 회장만 */
     setOpen: (token, yes) => call('startup/settings', { method: 'PATCH', token, fields: { open: { booleanValue: yes } }, 'updateMask.fieldPaths': 'open' }),
+    saveContent: (token, data) => call('startup/content', { method: 'PATCH', token, fields: { data: { stringValue: JSON.stringify(data) } }, 'updateMask.fieldPaths': 'data' }),
     list: async (token) => {
       const all = [];
       let pageToken = '';

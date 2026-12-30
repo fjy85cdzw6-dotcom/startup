@@ -1,22 +1,30 @@
 'use strict';
-/* 면접 신청 페이지: 모집 안내와 질문(js/club.js), 적는 대로 채워지는 이름표, 면접 신청서 내기(js/cloud.js) */
+/* 면접 신청 페이지: 모집 안내와 질문(관리자 페이지에서 고친 것, 없으면 js/club.js), 적는 대로 채워지는 이름표, 면접 신청서 내기(js/cloud.js) */
 {
-  const { $, run, when, copy } = window.SITE, club = window.CLUB || {};
+  const { $, run, when, copy } = window.SITE, club = window.CLUB;
   const el = (tag, set, ...kids) => { const n = Object.assign(document.createElement(tag), set); n.append(...kids); return n; };
 
-  run('apply', () => {
+  const box = $('#apply'), wait = $('.wait', box);
+  const info = () => {
     const rows = [['모집 기간', club.recruit], ['신청 방법', club.apply], ['활동 시간', club.meet], ['문의', club.contact]].filter(([, v]) => v);
-    if (rows.length) $('#apply .wait').replaceWith(el('dl', { className: 'info-t' }, ...rows.map(([a, b]) => el('div', {}, el('dt', { textContent: a }), el('dd', { textContent: b })))));
-  });
+    const now = rows.length ? el('dl', { className: 'info-t' }, ...rows.map(([a, b]) => el('div', {}, el('dt', { textContent: a }), el('dd', { textContent: b })))) : wait;
+    ($('.info-t', box) || wait).replaceWith(now);
+    box.classList.remove('hold');
+  };
+  /* 고친 안내가 도착할 때까지 잠깐 비워 두었다가 한 번에 보인다. 늦으면 처음 값부터 보인다 */
+  box.classList.add('hold');
+  setTimeout(() => { if (box.classList.contains('hold')) run('apply', info); }, 1500);
 
-  run('draft', () => {
+  window.SITE.club.then((sure) => { run('apply', info); run('draft', () => draft(sure)); });
+
+  const draft = (sure) => {
     const form = $('#draft'), { no, name } = form.elements, out = $('.done', form);
 
-    /* 질문을 js/club.js에 적힌 차례대로 만든다: 고르기, 한 줄, 긴 글 */
+    /* 질문을 적힌 차례대로 만든다: 고르기, 한 줄, 긴 글 */
     const list = (club.questions || []).map((q) => {
       const o = typeof q === 'string' ? { 질문: q } : q;
       const max = Number(o['몇자이하']) || 500, min = o['몇자이상'] === undefined ? 1 : Math.min(Number(o['몇자이상']) || 0, max);
-      return { ask: String(o['질문'] || '').trim(), pick: Array.isArray(o['고르기']) ? o['고르기'] : null, line: o['한줄'], min, max };
+      return { ask: String(o['질문'] || '').trim(), pick: Array.isArray(o['고르기']) ? o['고르기'] : null, line: '한줄' in o ? String(o['한줄'] || '내 답변') : null, min, max };
     }).filter((q) => q.ask).slice(0, 10);
     const asks = list.map((q) => q.ask);
     const size = (v) => [...v.trim().replace(/\s+/g, ' ')].length; /* 띄어쓰기도 한 글자. 빈칸을 여러 번 눌러도 하나로 센다 */
@@ -36,7 +44,7 @@
         q.full = () => Boolean(q.get());
         return box;
       }
-      const box = q.line ? el('input', { id, maxLength: 60, required: true, placeholder: String(q.line) }) : el('textarea', { id, rows: 5, maxLength: 2000, required: must, placeholder: '내 답변' });
+      const box = q.line ? el('input', { id, maxLength: 60, required: true, placeholder: q.line }) : el('textarea', { id, rows: 5, maxLength: 2000, required: must, placeholder: '내 답변' });
       q.get = () => box.value;
       q.set = (v) => { box.value = v; };
       if (q.line) {
@@ -119,8 +127,8 @@
     $('#b-face').innerHTML = ART.mascot();
     paint();
     show('closed');
-    /* 질문을 읽지 못했으면(js/club.js 오타) 질문 없는 신청서를 받지 않는다 */
-    if (!asks.length) show('unknown');
+    /* 질문이 없거나, 고친 질문이 있는지 확인하지 못했으면 신청서를 받지 않는다 */
+    if (!asks.length || !sure) show('unknown');
     else CLOUD.isOpen().then((yes) => show(yes ? 'open' : 'closed'), () => show('unknown'));
-  });
+  };
 }

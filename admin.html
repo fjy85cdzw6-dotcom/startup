@@ -10,9 +10,9 @@
 <meta name="theme-color" content="#1b110e" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="stylesheet" href="css/fonts.css?v=a125ac71">
-<link rel="stylesheet" href="css/style.css?v=a125ac71">
-<script src="js/art.js?v=a125ac71"></script>
+<link rel="stylesheet" href="css/fonts.css?v=adb58cce">
+<link rel="stylesheet" href="css/style.css?v=adb58cce">
+<script src="js/art.js?v=adb58cce"></script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -26,13 +26,13 @@
 <main id="main">
   <section class="top sky admin">
     <h1>관리자 페이지</h1>
-    <p class="lead" data-when="out">회장만 볼 수 있습니다. Study K 관리자로 쓰는 Google 계정으로 로그인해 주세요.</p>
+    <p class="lead" data-when="out">회장만 볼 수 있습니다. 회장 Google 계정으로 로그인해 주세요.</p>
     <p class="lead" data-when="busy" hidden>면접 신청서를 불러오고 있습니다.</p>
     <p class="lead" data-when="denied" hidden>이 계정으로는 볼 수 없습니다. 회장 계정으로 다시 로그인해 주세요.</p>
     <p class="lead" data-when="fail" hidden>면접 신청서를 불러오지 못했습니다. 인터넷 연결을 확인하고 페이지를 새로 고쳐 주세요.</p>
     <p class="lead" data-when="in" hidden id="count"></p>
     <div class="btns">
-      <button type="button" class="btn" id="login" data-when="out denied">Google로 로그인</button>
+      <button type="button" class="btn" id="login" data-when="out denied" disabled>Google로 로그인</button>
       <button type="button" class="btn line" id="logout" data-when="in denied fail" hidden>로그아웃</button>
     </div>
     <p class="note" id="note" role="status"></p>
@@ -43,11 +43,29 @@
         <div><h2 id="sw-t"></h2><p id="sw-p"></p></div>
         <button type="button" class="sw" id="sw" role="switch" aria-checked="false" aria-label="면접 신청 받기"></button>
       </div>
+      <div class="seg tabs" role="group" aria-label="보기 고르기"><button type="button" id="t-apps" aria-pressed="true">들어온 신청서</button><button type="button" id="t-edit" aria-pressed="false">모집 안내와 질문 고치기</button></div>
+      <div id="p-apps">
       <div class="apps" id="apps"></div>
       <div class="tools" id="tools">
         <div class="btns"><button type="button" class="btn sm" id="table">표로 복사</button><button type="button" class="btn line sm" id="wipe">모두 지우기</button><span class="done" id="out" role="status"></span></div>
         <p class="note">복사한 표는 구글 시트나 엑셀에 붙여 넣을 수 있습니다. 신청서에 ‘모집이 끝나면 지웁니다’라고 약속해 두었으니, 모집이 끝나면 모두 지워 주세요.</p>
       </div>
+      </div>
+      <form class="edit" id="edit" novalidate autocomplete="off" hidden>
+        <h3>모집 안내</h3>
+        <p class="note">비워 둔 칸은 사이트에 나오지 않습니다.</p>
+        <div class="pair">
+          <div class="field"><label for="e-recruit">모집 기간</label><input id="e-recruit" name="recruit" maxlength="60" placeholder="예: 3월 4일(목) ~ 3월 12일(금)"></div>
+          <div class="field"><label for="e-apply">신청 방법</label><input id="e-apply" name="apply" maxlength="80"></div>
+          <div class="field"><label for="e-meet">활동 시간과 장소</label><input id="e-meet" name="meet" maxlength="60" placeholder="예: 격주 금요일 7교시, 2학년 3반"></div>
+          <div class="field"><label for="e-contact">문의할 곳</label><input id="e-contact" name="contact" maxlength="60" placeholder="예: 인스타그램 @startup_club"></div>
+        </div>
+        <h3>신청서 질문</h3>
+        <p class="note">학번과 이름은 언제나 맨 위에 있습니다. 질문은 열 개까지 넣을 수 있습니다. 이미 낸 신청서에는 그때의 질문이 그대로 남습니다.</p>
+        <ol class="qed" id="e-list"></ol>
+        <button type="button" class="btn line sm" id="e-add">질문 더하기</button>
+        <div class="save"><button type="submit" class="btn" id="e-save">저장</button><button type="button" class="btn line" id="e-undo">되돌리기</button><a class="link" href="join.html" target="_blank" rel="noopener">신청서 화면 보기</a><span class="done" id="e-msg" role="status"></span></div>
+      </form>
     </div>
   </section>
 </main>
@@ -61,12 +79,12 @@
     </div>
   </div>
 </footer>
-<script src="js/club.js?v=a125ac71"></script>
-<script src="js/site.js?v=a125ac71"></script>
+<script src="js/club.js?v=adb58cce"></script>
+<script src="js/cloud.js?v=adb58cce"></script>
+<script src="js/site.js?v=adb58cce"></script>
 <script src="https://www.gstatic.com/firebasejs/12.0.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/12.0.0/firebase-auth-compat.js"></script>
-<script src="https://fjy85cdzw6-dotcom.github.io/study/js/firebase-config.js"></script>
-<script src="js/cloud.js?v=a125ac71"></script>
-<script src="js/admin.js?v=a125ac71"></script>
+<script src="js/edit.js?v=adb58cce"></script>
+<script src="js/admin.js?v=adb58cce"></script>
 </body>
 </html>
