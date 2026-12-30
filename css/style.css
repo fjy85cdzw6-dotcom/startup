@@ -502,6 +502,9 @@ h3 { font-weight: 700; font-size: clamp(21px, 2vw, 27px); line-height: 1.35; let
 .card.first .btns { margin-top: 24px; }
 .card label { display: block; font-weight: 700; font-size: 18px; line-height: 1.55; }
 .card i { font-style: normal; color: var(--red); }
+.card small { display: block; margin-top: 2px; font-size: 15px; font-weight: 500; color: var(--red); }
+.card .len { margin-top: 8px; font-size: 15px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.card .len.less { font-weight: 500; color: var(--ink); }
 .card input, .card textarea { display: block; width: 100%; margin-top: 12px; padding: 9px 0; border: 0; border-bottom: 2px solid var(--line-2); border-radius: 0; background: transparent; font-size: 17px; line-height: 1.6; field-sizing: content; }
 .card input { max-width: 340px; min-height: 48px; field-sizing: fixed; }
 .card textarea { min-height: 78px; resize: vertical; }

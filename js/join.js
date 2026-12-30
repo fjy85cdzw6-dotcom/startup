@@ -13,13 +13,19 @@
     const form = $('#draft'), { no, name } = form.elements, out = $('.done', form);
 
     /* 질문을 js/club.js에 적힌 차례대로 만든다 */
-    const asks = (club.questions || []).map((q) => String(q).trim()).filter(Boolean).slice(0, 10);
-    $('#d-asks').append(...asks.map((q, i) => {
-      const must = !q.startsWith('(선택)'), star = el('i', { textContent: '*' });
+    const list = (club.questions || []).map((q) => (typeof q === 'string' ? { q, min: 1 } : { q: String(q['질문'] || ''), min: Number(q['몇자이상']) || 0 })).filter((x) => x.q.trim()).slice(0, 10);
+    const asks = list.map((x) => x.q.trim());
+    $('#d-asks').append(...list.map(({ min }, i) => {
+      const star = el('i', { textContent: '*' }), box = el('textarea', { id: `q${i}`, rows: 3, maxLength: 1500, required: min > 0, placeholder: '내 답변' });
       star.setAttribute('aria-hidden', 'true');
-      return el('div', { className: 'card' }, el('label', { htmlFor: `q${i}`, textContent: `${q} ` }, ...(must ? [star] : [])), el('textarea', { id: `q${i}`, rows: 3, maxLength: 700, required: must, placeholder: '내 답변' }));
+      box.setAttribute('aria-describedby', `n${i}`);
+      return el('div', { className: 'card' },
+        el('label', { htmlFor: `q${i}`, textContent: `${asks[i]} ` }, ...(min > 0 ? [star] : []), el('small', { textContent: min > 1 ? `${min}자 이상` : min ? '' : '적지 않아도 됩니다' })),
+        box, el('p', { className: 'len', id: `n${i}` }));
     }));
     const answers = $$('#d-asks textarea');
+    const size = (x) => [...x.value.trim().replace(/\s+/g, ' ')].length; /* 띄어쓰기도 한 글자. 빈칸을 여러 번 눌러도 하나로 센다 */
+    const full = (x, i) => size(x) >= Math.max(1, list[i].min);
 
     /* 적던 글은 이 탭에만 남긴다. 함께 쓰는 학교 컴퓨터에 이름과 학번이 남지 않게 한다 */
     const KEY = 'startup:draft';
@@ -35,8 +41,14 @@
     const paint = () => {
       $('#b-name').textContent = name.value.trim() || '이름';
       $('#b-no').textContent = no.value || '적는 중';
-      $('#b-done').textContent = `${answers.length}개 중 ${answers.filter((x) => x.value.trim()).length}개`;
-      [name, ...answers].forEach((x) => x.setCustomValidity(x.value && !x.value.trim() ? '빈칸 말고 글자를 적어 주세요.' : ''));
+      $('#b-done').textContent = `${answers.length}개 중 ${answers.filter(full).length}개`;
+      name.setCustomValidity(name.value && !name.value.trim() ? '빈칸 말고 글자를 적어 주세요.' : '');
+      answers.forEach((x, i) => {
+        const n = size(x), { min } = list[i], less = n < min, note = $(`#n${i}`);
+        x.setCustomValidity(x.value && less ? `${min}자 이상 적어 주세요. 지금 ${n}자입니다.` : '');
+        note.textContent = n && less ? `지금 ${n}자, ${min - n}자 더 적어 주세요` : `지금 ${n}자`;
+        note.classList.toggle('less', n > 0 && less);
+      });
       no.setCustomValidity(!no.value || /^[1-3]\d{4}$/.test(no.value) ? '' : '학년, 반, 번호를 이어서 다섯 자리로 적어 주세요. 1학년 2반 3번이면 10203입니다.');
     };
 

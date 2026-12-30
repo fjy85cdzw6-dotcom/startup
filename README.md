@@ -13,7 +13,7 @@ https://fjy85cdzw6-dotcom.github.io/startup/
 
 한 번 로그인한 브라우저에서는 사이트 맨 아래 메뉴에 관리자 페이지가 나옵니다.
 
-**질문 바꾸기**: [js/club.js](js/club.js)의 `questions`에 적힌 문장을 고치거나 줄을 더하고 빼면 신청서도 바뀝니다. 열 개까지 넣을 수 있고, `(선택)`으로 시작하는 질문은 비워 두고 낼 수 있습니다. 모집 중에 질문을 바꿔도 먼저 낸 신청서에는 그때의 질문이 함께 남습니다.
+**질문 바꾸기**: [js/club.js](js/club.js)의 `questions`에 적힌 문장을 고치거나 줄을 더하고 빼면 신청서도 바뀝니다. 열 개까지 넣을 수 있습니다. `몇자이상`은 꼭 적어야 하는 글자 수이고, 0으로 두면 비워 두고 낼 수 있습니다. 모집 중에 질문을 바꿔도 먼저 낸 신청서에는 그때의 질문이 함께 남습니다.
 
 신청서는 Study K와 같은 Firebase 프로젝트의 Firestore에 저장됩니다(`startupApply`). 신청을 받는 동안에는 누구나 낼 수 있지만, 읽고 지우는 것은 관리자만 할 수 있습니다. 이 규칙은 [study 저장소의 firestore.rules](https://github.com/fjy85cdzw6-dotcom/study/blob/main/firestore.rules)에 있습니다. 고칠 때는 Firebase 콘솔의 Firestore → 규칙에도 똑같이 게시해야 합니다.
 
