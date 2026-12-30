@@ -1,7 +1,7 @@
 'use strict';
 /* 면접 신청서를 맡아 두는 곳: Firebase의 Firestore (Study K와 같은 프로젝트)
    startup/settings    신청을 받는 중인지 { open }. 누구나 읽고, 회장만 바꾼다
-   startupApply/번호   면접 신청서 { name, no, tel, time, field, asks: 질문들, answers: 답들 }. 받는 동안 누구나 낼 수 있고, 회장만 읽고 지운다
+   startupApply/번호   면접 신청서 { no, name, asks: 질문들, answers: 답들 }. 받는 동안 누구나 낼 수 있고, 회장만 읽고 지운다
    이 약속은 이 파일이 아니라 Firestore 규칙이 지킨다. */
 window.CLOUD = (() => {
   const root = 'https://firestore.googleapis.com/v1/projects/study-k-8de7b/databases/(default)/documents';

@@ -36,11 +36,10 @@
         del.type = 'button';
         del.className = 'btn line sm';
         del.addEventListener('click', () => wipe([r], `${r.name} 님의 면접 신청서를 지울까요? 되돌릴 수 없습니다.`));
-        const facts = [['연락처', r.tel], ['면접 가능한 시간', r.time], ['관심 분야', r.field]].map(([a, b]) => el('div', '', el('dt', a), el('dd', b)));
         const talk = (r.asks || []).map((q, i) => el('li', '', el('h4', q), el('p', (r.answers || [])[i] || '적지 않음')));
         one.append(
-          el('summary', '', el('span', '', el('b', r.name), ` ${r.no}`, el('small', `${r.field}, ${clock.format(r.at)}${again ? ', 나중에 다시 냈습니다' : ''}`))),
-          el('div', '', el('dl', '', ...facts), el('ol', '', ...talk), del),
+          el('summary', '', el('span', '', el('b', r.name), ` ${r.no}`, el('small', `${clock.format(r.at)}${again ? ', 나중에 다시 냈습니다' : ''}`))),
+          el('div', '', el('ol', '', ...talk), del),
         );
         return one;
       }));
@@ -84,8 +83,8 @@
       /* 칸을 나누는 글자는 빈칸으로, 수식으로 읽힐 글자로 시작하면 앞에 따옴표를 붙인다 */
       const cell = (v) => { const s = String(v || '').replace(/\s+/g, ' '); return /^[=+\-@]/.test(s) ? `'${s}` : s; };
       const asks = [...new Set(rows.flatMap((r) => r.asks || []))]; /* 질문을 중간에 바꿨어도 같은 질문끼리 모인다 */
-      const line = (r) => [clock.format(r.at), r.no, r.name, r.tel, r.time, r.field, ...asks.map((q) => (r.answers || [])[(r.asks || []).indexOf(q)])];
-      copy([['신청 시각', '학번', '이름', '연락처', '면접 가능한 시간', '관심 분야', ...asks], ...rows.map(line)].map((x) => x.map(cell).join('\t')).join('\n'), out);
+      const line = (r) => [clock.format(r.at), r.no, r.name, ...asks.map((q) => (r.answers || [])[(r.asks || []).indexOf(q)])];
+      copy([['신청 시각', '학번', '이름', ...asks], ...rows.map(line)].map((x) => x.map(cell).join('\t')).join('\n'), out);
     });
 
     $('#login').addEventListener('click', async () => {
