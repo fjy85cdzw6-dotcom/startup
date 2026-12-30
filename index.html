@@ -22,20 +22,15 @@
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="hd">
   <a class="logo" href="index.html" aria-label="STARTUP 처음으로">START<b>UP</b></a>
-  <nav aria-label="주 메뉴">
-    <a href="activities.html">활동</a>
-    <a href="fields.html">분야</a>
-    <a href="#records" data-rec hidden>기록</a>
-    <a href="join.html">함께하기</a>
-  </nav>
+  <nav aria-label="주 메뉴"><a href="index.html" aria-current="page">홈</a><a href="activities.html">활동</a><a href="fields.html">분야</a><a href="#records" data-rec hidden>기록</a><a href="join.html">면접 신청</a></nav>
 </header>
 
 <main id="main">
   <section class="hero sky">
     <div class="say">
       <h1>회사를 뜯어보면<br>하고 싶은 일이 보입니다</h1>
-      <p>관심 있는 회사를 골라 기술과 사업, 직무를 살펴보고 모의투자와 창업 아이디어, 진로 탐구로 이어 가는 동아리입니다.</p>
-      <div class="btns"><a class="btn" href="activities.html">활동 미리 해 보기</a><a class="btn line" href="join.html">함께하기</a></div>
+      <p>회사를 골라 기술과 사업, 직무를 살펴보고 모의투자와 창업 아이디어, 진로 탐구로 이어 가는 <span data-club="school"></span> 동아리입니다.</p>
+      <div class="btns"><a class="btn" href="join.html"><span data-when="closed">면접 신청 안내</span><span data-when="open" hidden>면접 신청하기</span></a><a class="btn line" href="#about">동아리 소개</a></div>
     </div>
     <div class="town">
       <a class="tw" style="--i:0;--h:12%" href="fields.html#retail" aria-label="유통·커머스 분야 보기"><span class="ch" aria-hidden="true">S</span><span class="body" data-art="wall shop 420"></span></a>
@@ -49,7 +44,7 @@
     <div class="road" aria-hidden="true"><span>유통</span><span>반도체</span><span>콘텐츠</span><span>모빌리티</span><span>바이오</span><span>AI</span><span>금융</span><i data-art="mascot"></i></div>
   </section>
 
-  <section class="sec about">
+  <section class="sec about" id="about">
     <div class="in">
       <p><span class="fill">STARTUP은 다양한 관심 분야와 관련된 산업 및 기업의 <b>핵심 기술, 사업 구조, 직무</b>를 탐구하며 자신의 진로를 구체화하는 동아리입니다.</span></p>
       <p><span class="fill">기업 분석을 바탕으로 <b>모의투자, 창업 아이디어 구상, 진로 심화 탐구</b> 등을 진행하며 자신만의 미래를 설계해 나갑니다.</span></p>
@@ -147,13 +142,18 @@
     </div>
   </section>
 
-  <section class="call sky">
+  <section class="call sky" data-live>
     <div class="in">
       <div>
         <h2>같이 올라갈 사람을<br>찾습니다</h2>
-        <p>좋아하는 회사나 제품이 하나라도 있으면 충분합니다. 진로는 아직 정하지 않아도 됩니다.</p>
+        <p><b data-when="open" hidden>지금 신입 부원을 모집하고 있습니다.</b> 좋아하는 회사나 제품이 하나라도 있으면 충분합니다. 진로는 아직 정하지 않아도 됩니다.</p>
       </div>
-      <a class="push" href="join.html"><i><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 5 37 34H3z"/></svg></i><span>함께하기</span></a>
+      <a class="push" href="join.html"><i><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 5 37 34H3z"/></svg></i><span>면접 신청</span></a>
+      <ol class="way">
+        <li><h3>면접 신청서 내기</h3><p data-club="recruit">모집 기간이 정해지면 알립니다</p></li>
+        <li><h3>면접 보기</h3><p>적어 낸 내용을 바탕으로 이야기합니다</p></li>
+        <li><h3>합류하기</h3><p>첫 회사를 골라 기업 분석부터 시작합니다</p></li>
+      </ol>
     </div>
   </section>
 </main>
@@ -163,11 +163,12 @@
     <a class="logo" href="index.html" aria-label="STARTUP 처음으로">START<b>UP</b></a>
     <div class="row">
       <p><span data-club="school"></span> STARTUP 동아리 <span data-club="contact"></span><br>달팽이배달은 활동을 설명하려고 지어낸 회사입니다.</p>
-      <nav aria-label="꼬리말 메뉴"><a href="activities.html">활동</a><a href="fields.html">분야</a><a href="#records" data-rec hidden>기록</a><a href="join.html">함께하기</a><a href="inbox.html" data-boss hidden>신청함</a></nav>
+      <nav aria-label="꼬리말 메뉴"><a href="index.html">홈</a><a href="activities.html">활동</a><a href="fields.html">분야</a><a href="#records" data-rec hidden>기록</a><a href="join.html">면접 신청</a><a href="admin.html" data-boss hidden>관리자 페이지</a></nav>
     </div>
   </div>
 </footer>
 <script src="js/club.js"></script>
+<script src="js/cloud.js"></script>
 <script src="js/site.js"></script>
 </body>
 </html>

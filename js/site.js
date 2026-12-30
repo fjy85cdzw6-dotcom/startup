@@ -26,7 +26,7 @@ window.SITE = {
   },
 };
 {
-  const { $, $$, run, keep } = window.SITE;
+  const { $, $$, run, when, keep } = window.SITE;
   document.documentElement.classList.add('js');
 
   /* 그림 채우기: <span data-art="house chip 300"> */
@@ -45,7 +45,7 @@ window.SITE = {
   /* 회장이 적은 내용(js/club.js) */
   run('club', () => {
     const club = window.CLUB || {};
-    $$('[data-club]').forEach((el) => { el.textContent = club[el.dataset.club] || ''; });
+    $$('[data-club]').forEach((el) => { if (club[el.dataset.club]) el.textContent = club[el.dataset.club]; });
     const list = (club.records || []).filter((x) => x && x.title);
     if (!list.length) return;
     $$('[data-rec]').forEach((el) => { el.hidden = false; });
@@ -70,7 +70,10 @@ window.SITE = {
     }
   });
 
-  /* 신청함에 들어가 본 회장의 브라우저에서만 꼬리말에 신청함이 보인다 */
+  /* 홈: 신청을 받는 동안에는 모집 중이라고 알린다 */
+  run('live', () => { if ($('[data-live]')) CLOUD.isOpen().then((yes) => when(yes ? 'open' : 'closed'), () => { /* 확인하지 못하면 안내만 둔다 */ }); });
+
+  /* 관리자 페이지에 로그인해 본 브라우저에서만 맨 아래 메뉴에 관리자 페이지가 보인다 */
   run('boss', () => { if (keep('boss')) $$('[data-boss]').forEach((el) => { el.hidden = false; }); });
 
   /* 엘리베이터: 글을 내려 읽는 만큼 한 층씩 올라간다 */

@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>함께하기 | STARTUP 동아리</title>
-<meta name="description" content="STARTUP 동아리 신청 안내와 자주 묻는 질문입니다.">
+<title>면접 신청 | STARTUP 동아리</title>
+<meta name="description" content="STARTUP 동아리 신입 부원 모집 안내와 면접 신청서, 자주 묻는 질문입니다.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="함께하기 | STARTUP 동아리">
-<meta property="og:description" content="STARTUP 동아리 신청 안내와 자주 묻는 질문입니다.">
+<meta property="og:title" content="면접 신청 | STARTUP 동아리">
+<meta property="og:description" content="STARTUP 동아리 신입 부원 모집 안내와 면접 신청서, 자주 묻는 질문입니다.">
 <meta property="og:url" content="https://fjy85cdzw6-dotcom.github.io/startup/join.html">
 <meta property="og:image" content="https://fjy85cdzw6-dotcom.github.io/startup/img/og.png">
 <meta name="theme-color" content="#ff4d31" media="(prefers-color-scheme: light)">
@@ -22,40 +22,42 @@
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="hd">
   <a class="logo" href="index.html" aria-label="STARTUP 처음으로">START<b>UP</b></a>
-  <nav aria-label="주 메뉴"><a href="activities.html">활동</a><a href="fields.html">분야</a><a href="index.html#records" data-rec hidden>기록</a><a href="join.html" aria-current="page">함께하기</a></nav>
+  <nav aria-label="주 메뉴"><a href="index.html">홈</a><a href="activities.html">활동</a><a href="fields.html">분야</a><a href="index.html#records" data-rec hidden>기록</a><a href="join.html" aria-current="page">면접 신청</a></nav>
 </header>
 
 <main id="main">
   <div class="desk">
     <section class="top sky join">
-      <h1>함께하기</h1>
-      <p class="lead">좋아하는 회사나 제품이 하나라도 있으면 시작할 수 있습니다. 진로는 회사를 보면서 정해 가도 됩니다.</p>
-      <div id="apply"><p class="wait" data-when="closed unknown">모집 일정이 정해지면 이 자리에 올립니다.</p><div class="btns" data-when="open" hidden><a class="btn" href="#write">신청서 쓰기</a></div></div>
+      <h1>면접 신청</h1>
+      <p class="lead">좋아하는 회사나 제품이 하나라도 있으면 지원할 수 있습니다. 진로는 회사를 보면서 정해 가도 됩니다.</p>
+      <div id="apply"><p class="wait" data-when="closed unknown">모집 일정이 정해지면 이 자리에 올립니다.</p><div class="btns" data-when="open" hidden><a class="btn" href="#write">면접 신청서 쓰기</a></div></div>
     </section>
     <aside class="hang" aria-hidden="true">
       <div class="strap"></div>
       <div class="badge"><span class="slot"></span><div class="face day" id="b-face"></div>
         <div class="info"><span class="logo">START<b>UP</b></span><p class="who" id="b-name">이름</p>
-          <dl><div><dt>관심 분야</dt><dd id="b-field">고르는 중</dd></div><div><dt>가 볼 회사</dt><dd id="b-firm">찾는 중</dd></div></dl></div>
+          <dl><div><dt>관심 분야</dt><dd id="b-field">고르는 중</dd></div><div><dt>면접 시간</dt><dd id="b-time">고르는 중</dd></div></dl></div>
         <span class="stamp" data-when="sent" hidden>접수</span></div>
     </aside>
     <section class="sec" id="write">
-      <h2 data-when="closed unknown">신청 전에 적어 보기</h2>
-      <h2 data-when="open" hidden>신청서</h2>
-      <p class="lead" data-when="closed">모집 기간이 되면 이 자리에서 바로 신청할 수 있습니다. 지금은 미리 적어 볼 수만 있고, 적은 내용은 어디로도 보내지 않습니다.</p>
-      <p class="lead" data-when="unknown" hidden>지금 신청을 받는 중인지 확인하지 못했습니다. 인터넷 연결을 확인하고 페이지를 새로 고쳐 주세요.</p>
-      <p class="lead" data-when="open" hidden>다 적고 신청서 내기를 누르면 신청이 끝납니다.</p>
-      <form class="draft" id="draft" autocomplete="off" data-when="closed unknown open">
-        <div class="field"><label for="d-name">이름</label><input id="d-name" name="name" maxlength="20" required></div>
-        <div class="field" data-when="open" hidden><label for="d-no">학번</label><input id="d-no" name="no" inputmode="numeric" maxlength="5" placeholder="1학년 2반 3번이면 10203" required disabled></div>
-        <div class="field"><label for="d-field">관심 분야</label><select id="d-field" name="field" required><option value="">고르기</option></select></div>
-        <div class="field firm"><label for="d-firm">들어가 보고 싶은 회사</label><input id="d-firm" name="firm" maxlength="40" placeholder="예: 자주 쓰는 앱을 만든 곳" required></div>
-        <div class="field wide"><label for="d-why">그 회사가 궁금한 이유</label><textarea id="d-why" name="why" rows="4" maxlength="600" placeholder="한두 문장이면 충분합니다" required></textarea></div>
-        <label class="agree wide" data-when="open" hidden><input type="checkbox" name="ok" required disabled><span>이름과 학번, 적은 내용을 동아리 모집에 쓰는 데 동의합니다. 회장만 보고, 모집이 끝나면 지웁니다.</span></label>
-        <div class="btns wide"><button type="submit" class="btn" data-when="closed unknown">적은 내용 복사</button><button type="submit" class="btn" data-when="open" hidden>신청서 내기</button><span class="done" role="status"></span></div>
-      </form>
+      <div data-when="closed unknown open">
+        <h2>면접 신청서</h2>
+        <p class="lead" data-when="closed">지금은 신청 기간이 아닙니다. 어떤 질문이 있는지 미리 보고 적어 볼 수 있고, 적은 내용은 어디로도 보내지 않습니다.</p>
+        <p class="lead" data-when="unknown" hidden>지금 신청을 받는 중인지 확인하지 못했습니다. 인터넷 연결을 확인하고 페이지를 새로 고쳐 주세요.</p>
+        <p class="lead" data-when="open" hidden>다 적고 면접 신청하기를 누르면 신청이 끝납니다.</p>
+        <form class="draft" id="draft" autocomplete="off">
+          <div class="field"><label for="d-name">이름</label><input id="d-name" name="name" maxlength="20" required></div>
+          <div class="field"><label for="d-no">학번</label><input id="d-no" name="no" inputmode="numeric" maxlength="5" placeholder="1학년 2반 3번이면 10203" required></div>
+          <div class="field"><label for="d-tel">연락처</label><input id="d-tel" name="tel" maxlength="40" placeholder="전화번호나 카카오톡 아이디" required></div>
+          <div class="field"><label for="d-field">관심 분야</label><select id="d-field" name="field" required><option value="">고르기</option></select></div>
+          <fieldset class="field wide"><legend>면접을 볼 수 있는 시간을 모두 골라 주세요</legend><div class="picks" id="d-times"></div></fieldset>
+          <div class="asks wide" id="d-asks"></div>
+          <label class="agree wide" data-when="open" hidden><input type="checkbox" name="ok" required disabled><span>이름, 학번, 연락처와 적은 내용을 신입 부원을 뽑는 데 쓰는 것에 동의합니다. 회장만 보고, 모집이 끝나면 지웁니다.</span></label>
+          <div class="btns wide"><button type="submit" class="btn" data-when="closed unknown">적은 내용 복사</button><button type="submit" class="btn" data-when="open" hidden>면접 신청하기</button><span class="done" role="status"></span></div>
+        </form>
+      </div>
       <div data-when="sent" hidden>
-        <h2 id="sent" tabindex="-1">신청서를 받았습니다</h2>
+        <h2 id="sent" tabindex="-1">면접 신청을 받았습니다</h2>
         <p class="lead" id="sent-p"></p>
         <div class="btns"><button type="button" class="btn line" id="again">고쳐서 다시 내기</button></div>
       </div>
@@ -78,6 +80,8 @@
     <div class="in">
       <h2>자주 묻는 질문</h2>
       <div class="qas">
+        <details class="qa"><summary>답을 길게 써야 하나요?</summary><p>아니요. 두세 문장이면 충분합니다. 면접에서 더 이야기하고 싶은 것을 골라 적어 보세요.</p></details>
+        <details class="qa"><summary>신청서를 고치고 싶으면 어떻게 하나요?</summary><p>모집 기간 안에 다시 내면 됩니다. 마지막에 낸 신청서를 봅니다.</p></details>
         <details class="qa"><summary>투자를 해 본 적이 없어도 되나요?</summary><p>네. 처음 듣는 말이 나오면 함께 찾아보면서 합니다. 모의투자는 실제 돈을 쓰지 않습니다.</p></details>
         <details class="qa"><summary>문과와 이과 중 어느 쪽에 맞나요?</summary><p>어느 쪽이든 괜찮습니다. 회사 안에는 기술, 돈, 사람을 다루는 일이 모두 있어서 관심이 서로 다른 사람이 모일수록 볼 수 있는 것이 많아집니다.</p></details>
         <details class="qa"><summary>꼭 창업을 해야 하나요?</summary><p>아니요. 창업 아이디어 구상은 네&nbsp;활동 가운데 하나이고, 실제로 회사를 세우는 활동은 아닙니다.</p></details>
@@ -94,7 +98,7 @@
     <a class="logo" href="index.html" aria-label="STARTUP 처음으로">START<b>UP</b></a>
     <div class="row">
       <p><span data-club="school"></span> STARTUP 동아리 <span data-club="contact"></span><br>달팽이배달은 활동을 설명하려고 지어낸 회사입니다.</p>
-      <nav aria-label="꼬리말 메뉴"><a href="activities.html">활동</a><a href="fields.html">분야</a><a href="index.html#records" data-rec hidden>기록</a><a href="join.html">함께하기</a><a href="inbox.html" data-boss hidden>신청함</a></nav>
+      <nav aria-label="꼬리말 메뉴"><a href="index.html">홈</a><a href="activities.html">활동</a><a href="fields.html">분야</a><a href="index.html#records" data-rec hidden>기록</a><a href="join.html">면접 신청</a><a href="admin.html" data-boss hidden>관리자 페이지</a></nav>
     </div>
   </div>
 </footer>
