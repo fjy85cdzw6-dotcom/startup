@@ -403,7 +403,7 @@ h3 { font-weight: 700; font-size: clamp(21px, 2vw, 27px); line-height: 1.35; let
 .field textarea { resize: vertical; min-height: 104px; }
 .field ::placeholder { color: var(--ink-3); font-weight: 300; opacity: 1; }
 .field input:focus, .field select:focus, .field textarea:focus { outline: 3px solid var(--a-red); outline-offset: 0; }
-.field + .btns { margin-top: 12px; align-items: center; }
+.field + .btns, .draft .btns { margin-top: 12px; align-items: center; }
 .ask, .two .src { margin-top: 14px; }
 .ask { border-top: 2px solid var(--ink); }
 .ask li { padding: 13px 0; border-bottom: 1px solid var(--line-2); font-weight: 500; }

@@ -13,7 +13,7 @@ https://fjy85cdzw6-dotcom.github.io/startup/
 
 한 번 들어간 브라우저에서는 사이트 맨 아래 메뉴에 신청함이 나옵니다.
 
-신청서는 Study K와 같은 Firebase 프로젝트의 Firestore에 저장됩니다(`startupApply`). 신청을 받는 동안에는 누구나 낼 수 있지만, 읽고 지우는 것은 관리자만 할 수 있습니다.
+신청서는 Study K와 같은 Firebase 프로젝트의 Firestore에 저장됩니다(`startupApply`). 신청을 받는 동안에는 누구나 낼 수 있지만, 읽고 지우는 것은 관리자만 할 수 있습니다. 이 규칙은 [study 저장소의 firestore.rules](https://github.com/fjy85cdzw6-dotcom/study/blob/main/firestore.rules)에 있습니다. 고칠 때는 Firebase 콘솔의 Firestore → 규칙에도 똑같이 게시해야 합니다.
 
 ## 내용 고치기
 
