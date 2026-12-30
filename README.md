@@ -1,10 +1,12 @@
 # STARTUP 동아리 홈페이지
 
-https://fjy85cdzw6-dotcom.github.io/startup/
+https://startup-dshs.web.app
+
+예전 주소(fjy85cdzw6-dotcom.github.io/startup)로 들어와도 새 주소로 넘어갑니다.
 
 ## 면접 신청 받기
 
-면접 신청서는 [면접 신청](https://fjy85cdzw6-dotcom.github.io/startup/join.html) 페이지에서 바로 받습니다. 신청을 열고 닫거나 들어온 신청서를 보는 곳은 회장만 들어가는 [관리자 페이지](https://fjy85cdzw6-dotcom.github.io/startup/admin.html)입니다.
+면접 신청서는 [면접 신청](https://startup-dshs.web.app/join) 페이지에서 바로 받습니다. 신청을 열고 닫거나 들어온 신청서를 보는 곳은 회장만 들어가는 [관리자 페이지](https://startup-dshs.web.app/admin)입니다.
 
 1. 관리자 페이지에서 **Google로 로그인**을 누릅니다. Study K 관리자로 쓰는 계정이어야 합니다.
 2. 모집을 시작할 때 스위치를 켭니다. 면접 신청 페이지에 **제출** 단추가 생기고, 홈에도 모집 중이라고 나옵니다.
@@ -19,9 +21,11 @@ https://fjy85cdzw6-dotcom.github.io/startup/
 
 ## 내용 고치기
 
-1. 아래 표에서 고칠 파일을 열고, 오른쪽 위 연필 단추(Edit this file)를 누릅니다.
-2. 글자를 바꾸고 **Commit changes**를 누릅니다.
-3. 1~2분 뒤 사이트가 바뀝니다. 그대로 보이면 Ctrl+F5로 새로고침합니다.
+사이트는 Firebase Hosting(`startup-dshs`)에 올라가 있습니다. GitHub에서 파일을 고치는 것만으로는 사이트가 바뀌지 않고, 고친 파일을 다시 올려야 합니다.
+
+1. 아래 표에서 고칠 파일을 찾아 고칩니다.
+2. 이 폴더에서 `firebase deploy --only hosting`을 실행합니다. Firebase 프로젝트 `study-k-8de7b`에 로그인되어 있어야 합니다.
+3. 새로고침하면 바로 보입니다.
 
 | 고칠 것 | 파일 |
 | --- | --- |
@@ -33,8 +37,6 @@ https://fjy85cdzw6-dotcom.github.io/startup/
 | 색 | [css/style.css](css/style.css) 맨 위 |
 
 `js/club.js`에서 비워 둔 칸은 사이트에 나오지 않습니다. 활동 기록을 하나라도 넣으면 홈에 기록 칸과 메뉴가 생깁니다.
-
-저장소 이름을 바꾸면 주소도 바뀝니다. 그때는 html 파일 네 개의 위쪽에 있는 `og:url`과 `og:image` 주소도 함께 고칩니다.
 
 내 컴퓨터에서 볼 때는 `index.html`을 두 번 누르면 됩니다. 설치할 것은 없습니다.
 
