@@ -14,15 +14,17 @@
 <meta name="theme-color" content="#1b110e" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="stylesheet" href="css/fonts.css?v=3c7047d6">
-<link rel="stylesheet" href="css/style.css?v=3c7047d6">
-<script src="js/art.js?v=3c7047d6"></script>
+<link rel="stylesheet" href="css/fonts.css?v=a125ac71">
+<link rel="stylesheet" href="css/style.css?v=a125ac71">
+<script src="js/art.js?v=a125ac71"></script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="hd">
-  <a class="logo" href="index.html" aria-label="STARTUP 처음으로">START<b>UP</b></a>
-  <nav aria-label="주 메뉴"><a href="index.html">홈</a><a href="activities.html" aria-current="page">활동</a><a href="fields.html">분야</a><a href="index.html#records" data-rec hidden>기록</a><a href="join.html">면접 신청</a></nav>
+  <a class="logo" href="index.html" aria-label="STARTUP 홈으로">START<b>UP</b></a>
+  <nav id="menu" aria-label="주 메뉴"><a href="index.html#about">소개</a><a href="activities.html" aria-current="page">활동</a><a href="fields.html">분야</a><a href="index.html#records" data-rec hidden>기록</a><a href="index.html#recruit">모집 안내</a><a href="join.html#faq">자주 묻는 질문</a></nav>
+  <a class="hd-btn" href="join.html">면접 신청</a>
+  <button type="button" class="burger" aria-expanded="false" aria-controls="menu" aria-label="메뉴 열기"><i></i></button>
 </header>
 
 <main id="main">
@@ -39,7 +41,7 @@
 
   <section class="sec" id="analysis">
     <div class="in">
-      <h2>기업 분석</h2>
+      <h2>기업 분석 <span class="en" lang="en">Company Analysis</span></h2>
       <p class="lead">회사 하나에 여섯&nbsp;가지를 묻고, 마지막에 궁금한 점을 하나 남깁니다. 답은 한두&nbsp;줄이면 충분합니다.</p>
       <div class="two">
         <div>
@@ -75,7 +77,7 @@
 
   <section class="sec tint" id="invest">
     <div class="in">
-      <h2>모의투자</h2>
+      <h2>모의투자 <span class="en" lang="en">Mock Investing</span></h2>
       <p class="lead">백만 원을 들고 다섯&nbsp;주 동안 소식을 읽습니다. 살지 지켜볼지 정한 다음, 값이 왜 그렇게 움직였는지 확인합니다.</p>
       <div class="game">
         <div class="g-l" id="g-left"></div>
@@ -91,7 +93,7 @@
 
   <section class="sec" id="idea">
     <div class="in">
-      <h2>창업 아이디어 구상</h2>
+      <h2>창업 아이디어 구상 <span class="en" lang="en">Startup Ideas</span></h2>
       <p class="lead">회사에서 본 방법을 주변의 다른 불편에 옮겨 보는 데서 시작합니다. 어색한 짝이 나와도 괜찮습니다.</p>
       <div class="reels">
         <div class="reel" id="reel-pain"><small>주변의 불편</small><div class="win" style="--c:var(--mix-1);--t:var(--mix-1t)"><ul><li>급식 줄이 언제 짧아질지 모른다</li></ul></div></div>
@@ -115,7 +117,7 @@
 
   <section class="sec tint" id="career">
     <div class="in">
-      <h2>진로 심화 탐구</h2>
+      <h2>진로 심화 탐구 <span class="en" lang="en">Career Exploration</span></h2>
       <p class="lead">달팽이배달에서 마음에 든 층을 고릅니다. 지금 해 볼 수 있는 탐구에서 그 직무까지 이어지는 계단이 놓입니다.</p>
       <div class="pick"><div class="seg on-tint" id="pick-floor" role="group" aria-label="층 고르기"></div><div class="seg on-tint" id="pick-job" role="group" aria-label="직무 고르기"></div></div>
       <ol class="path" id="path" aria-live="polite"></ol>
@@ -133,15 +135,15 @@
 
 <footer class="ft">
   <div class="in">
-    <a class="logo" href="index.html" aria-label="STARTUP 처음으로">START<b>UP</b></a>
+    <a class="logo" href="index.html" aria-label="STARTUP 홈으로">START<b>UP</b></a>
     <div class="row">
       <p><span data-club="school"></span> STARTUP 동아리 <span data-club="contact"></span><br>달팽이배달은 활동을 설명하려고 지어낸 회사입니다.</p>
-      <nav aria-label="꼬리말 메뉴"><a href="index.html">홈</a><a href="activities.html">활동</a><a href="fields.html">분야</a><a href="index.html#records" data-rec hidden>기록</a><a href="join.html">면접 신청</a><a href="admin.html" data-boss hidden>관리자 페이지</a></nav>
+      <nav aria-label="꼬리말 메뉴"><a href="index.html#about">소개</a><a href="activities.html">활동</a><a href="fields.html">분야</a><a href="index.html#records" data-rec hidden>기록</a><a href="index.html#recruit">모집 안내</a><a href="join.html#faq">자주 묻는 질문</a><a href="join.html">면접 신청</a><a href="admin.html" data-boss hidden>관리자 페이지</a></nav>
     </div>
   </div>
 </footer>
-<script src="js/club.js?v=3c7047d6"></script>
-<script src="js/site.js?v=3c7047d6"></script>
-<script src="js/activities.js?v=3c7047d6"></script>
+<script src="js/club.js?v=a125ac71"></script>
+<script src="js/site.js?v=a125ac71"></script>
+<script src="js/activities.js?v=a125ac71"></script>
 </body>
 </html>

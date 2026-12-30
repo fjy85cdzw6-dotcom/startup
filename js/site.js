@@ -42,6 +42,17 @@ window.SITE = {
     new IntersectionObserver(([e]) => hd.classList.toggle('solid', !e.isIntersecting), { rootMargin: '-64px 0px 0px 0px' }).observe(sky);
   });
 
+  /* 휴대폰: 메뉴 단추로 여닫는다 */
+  run('menu', () => {
+    const hd = $('.hd'), b = $('.burger');
+    if (!b) return;
+    const set = (open) => { hd.classList.toggle('open', open); b.setAttribute('aria-expanded', open); b.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기'); };
+    b.addEventListener('click', () => set(!hd.classList.contains('open')));
+    $$('nav a', hd).forEach((a) => a.addEventListener('click', () => set(false)));
+    document.addEventListener('click', (e) => { if (!hd.contains(e.target)) set(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && hd.classList.contains('open')) { set(false); b.focus(); } });
+  });
+
   /* 회장이 적은 내용(js/club.js) */
   run('club', () => {
     const club = window.CLUB || {};
