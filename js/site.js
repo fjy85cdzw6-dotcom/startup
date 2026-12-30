@@ -5,6 +5,8 @@ window.SITE = {
   $$: (s, r = document) => [...r.querySelectorAll(s)],
   run: (name, fn) => { try { fn(); } catch (e) { console.error(`[${name}]`, e); } },
   calm: matchMedia('(prefers-reduced-motion: reduce)'),
+  /* <p data-when="open sent">: 페이지가 그 상태일 때만 보이는 조각 */
+  when: (state) => document.querySelectorAll('[data-when]').forEach((el) => { el.hidden = !el.dataset.when.split(' ').includes(state); }),
   /* 적던 글을 이 기기에만 남긴다 */
   keep: (key, value) => {
     try { if (value === undefined) return localStorage.getItem(`startup:${key}`) || ''; localStorage.setItem(`startup:${key}`, value); } catch { /* 저장이 막힌 곳 */ }
@@ -24,7 +26,7 @@ window.SITE = {
   },
 };
 {
-  const { $, $$, run } = window.SITE;
+  const { $, $$, run, keep } = window.SITE;
   document.documentElement.classList.add('js');
 
   /* 그림 채우기: <span data-art="house chip 300"> */
@@ -67,6 +69,9 @@ window.SITE = {
       more.addEventListener('click', () => { $$('li', ul).forEach((li) => { li.hidden = false; }); more.hidden = true; });
     }
   });
+
+  /* 신청함에 들어가 본 회장의 브라우저에서만 꼬리말에 신청함이 보인다 */
+  run('boss', () => { if (keep('boss')) $$('[data-boss]').forEach((el) => { el.hidden = false; }); });
 
   /* 엘리베이터: 글을 내려 읽는 만큼 한 층씩 올라간다 */
   run('ride', () => {

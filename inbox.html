@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>신청함 | STARTUP 동아리</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ff4d31" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b110e" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/art.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="hd">
+  <a class="logo" href="index.html" aria-label="STARTUP 처음으로">START<b>UP</b></a>
+  <nav aria-label="주 메뉴"><a href="activities.html">활동</a><a href="fields.html">분야</a><a href="index.html#records" data-rec hidden>기록</a><a href="join.html">함께하기</a></nav>
+</header>
+
+<main id="main">
+  <section class="top sky inbox">
+    <h1>신청함</h1>
+    <p class="lead" data-when="out">회장만 보는 페이지입니다. Study K 관리자로 쓰는 Google 계정으로 들어와 주세요.</p>
+    <p class="lead" data-when="busy" hidden>신청서를 불러오고 있습니다.</p>
+    <p class="lead" data-when="denied" hidden>이 계정으로는 볼 수 없습니다. 회장 계정으로 다시 들어와 주세요.</p>
+    <p class="lead" data-when="fail" hidden>신청서를 불러오지 못했습니다. 인터넷 연결을 확인하고 페이지를 새로 고쳐 주세요.</p>
+    <p class="lead" data-when="in" hidden id="count"></p>
+    <div class="btns">
+      <button type="button" class="btn" id="login" data-when="out denied">Google 계정으로 들어가기</button>
+      <button type="button" class="btn line" id="logout" data-when="in denied fail" hidden>나가기</button>
+    </div>
+    <p class="note" id="note" role="status"></p>
+  </section>
+  <section class="sec near" data-when="in" hidden>
+    <div class="in">
+      <div class="gate">
+        <div><h2 id="sw-t"></h2><p id="sw-p"></p></div>
+        <button type="button" class="sw" id="sw" role="switch" aria-checked="false" aria-label="신청 받기"></button>
+      </div>
+      <ul class="apps" id="apps"></ul>
+      <div class="tools" id="tools">
+        <div class="btns"><button type="button" class="btn sm" id="table">표로 복사</button><button type="button" class="btn line sm" id="wipe">모두 지우기</button><span class="done" id="out" role="status"></span></div>
+        <p class="note">복사한 표는 구글 시트나 엑셀에 붙여 넣을 수 있습니다. 신청서에 ‘모집이 끝나면 지웁니다’라고 약속해 두었으니, 모집이 끝나면 모두 지워 주세요.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">
+  <div class="in">
+    <a class="logo" href="index.html" aria-label="STARTUP 처음으로">START<b>UP</b></a>
+    <div class="row">
+      <p><span data-club="school"></span> STARTUP 동아리 <span data-club="contact"></span><br>달팽이배달은 활동을 설명하려고 지어낸 회사입니다.</p>
+      <nav aria-label="꼬리말 메뉴"><a href="activities.html">활동</a><a href="fields.html">분야</a><a href="index.html#records" data-rec hidden>기록</a><a href="join.html">함께하기</a><a href="inbox.html" data-boss hidden>신청함</a></nav>
+    </div>
+  </div>
+</footer>
+<script src="js/club.js"></script>
+<script src="js/site.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.0.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.0.0/firebase-auth-compat.js"></script>
+<script src="https://fjy85cdzw6-dotcom.github.io/study/js/firebase-config.js"></script>
+<script src="js/cloud.js"></script>
+<script src="js/inbox.js"></script>
+</body>
+</html>
